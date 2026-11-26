@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ResumeIQ</title>
+    <script>
+      // The app is a single-page app served from /resumeiq/. Keep the requested path and query.
+      var tail = window.location.pathname.replace(/^\/+/, "");
+      if (tail.indexOf("resumeiq/") !== 0 && tail !== "resumeiq") {
+        window.location.replace("/resumeiq/" + tail + window.location.search + window.location.hash);
+      } else {
+        window.location.replace("/resumeiq/" + tail.slice(8) + window.location.search + window.location.hash);
+      }
+    </script>
+  </head>
+  <body></body>
+</html>
